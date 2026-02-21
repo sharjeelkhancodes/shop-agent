@@ -1,0 +1,77 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Flutter Project Rules
+
+## Architecture
+- **Required:** Follow modular architecture with high modularity
+- **Required:** Maintain clear separation between UI, business logic, and data
+
+## Folder Structure
+- **Required:** Root: `lib/`
+- **Required:** Entry points: `main.dart` and `app.dart`
+- **Required:** Core folders:
+  - `screens/` - Complete UI screens
+  - `widgets/` - Reusable UI components
+  - `models/` - Data models
+  - `services/` - API handlers
+  - `providers/` - State management
+  - `routes/` - GoRouter definitions
+  - `themes/` - Styling
+  - `utils/` - Helpers and utilities
+  - `config/` - Environment config (optional)
+
+## Naming
+- **Required:** Files/folders: `snake_case`
+- **Required:** Classes/widgets: `PascalCase`
+- **Required:** Variables: `camelCase`
+- **Required:** Models: Suffix with `Model`
+- **Required:** Providers: Suffix with `Provider`
+
+## UI Guidelines
+- **Required:** Keep widgets < 100 lines
+- **Required:** Prefer `StatelessWidget` when possible
+- **Required:** Use implicit animations
+- **Required:** Add semantic labels to all interactive elements
+- **Required:** Maintain accessible color contrast
+
+## Routing
+- **Required:** Use `go_router` with named routes
+- **Required:** Central config in `routes/app_routes.dart`
+- **Required:** Group routes by feature
+- **Required:** No hardcoded paths in screens
+
+## State Management
+- **Required:** Use `provider` package with `ChangeNotifier`
+- **Required:** Create providers for logical modules
+- **Required:** Keep UI free of direct state mutations
+
+## API Communication
+- **Required:** Use `http` package
+- **Required:** Isolate backend logic in service classes
+- **Required:** Define models for responses
+- **Required:** Use async/await with try/catch
+
+## Best Practices
+- **Required:** Extract reusable components
+- **Required:** Ensure null safety
+- **Required:** Enable Flutter lints
+- **Required:** Use `flutter_dotenv` for env variables
+
+## Testing
+- **Required:** Write widget tests for screens
+- **Required:** Unit test providers, utils, and services
+- **Required:** Use flutter_test, mockito, build_runner
+
+## Version Control
+- **Required:** Follow semantic versioning
+- **Required:** Use conventional commits
+- **Required:** Consider GitHub Actions for CI
+
+## External Packages
+- **Required:** speech_to_text for voice
+- **Required:** Picovoice Porcupine for wake word
+- **Required:** Platform channels for screen capture
+- **Required:** url_launcher for external links
